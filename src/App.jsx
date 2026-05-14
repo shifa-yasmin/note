@@ -4,18 +4,13 @@ import NoteList from "./components/NoteList";
 import SearchFilter from "./components/SearchFilter";
 
 function App() {
-  const [notes, setNotes] = useState([]);
+  const [notes, setNotes] = useState(()=>{
+    const saved = localStorage.getItem("notes");
+    return saved ? JSON.parse(saved) : []
+  });
   const [search, setSearch] = useState("");
   const [showArchived, setShowArchived] = useState(false);
   const [editNote, setEditNote] = useState(null);
-
-  // Load notes from localStorage
-  useEffect(() => {
-    const savedNotes = localStorage.getItem("notes");
-    if (savedNotes) {
-      setNotes(JSON.parse(savedNotes));
-    }
-  }, []);
 
   // Save notes to localStorage
   useEffect(() => {
